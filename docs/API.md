@@ -1,7 +1,7 @@
 # v2rayA Internal REST API
 
 This document describes the internal HTTP/REST API of the
-[v2rayA](https://v2raya.org) daemon as consumed by `v2actl`. Everything here
+[v2rayA]([https://v2raya.org](https://github.com/v2rayA/v2rayA)) daemon as consumed by `v2actl`. Everything here
 mirrors the actual implementation:
 
 - [`src/api/models.rs`](../src/api/models.rs) — the data structures and their
