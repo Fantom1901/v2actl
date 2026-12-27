@@ -1,6 +1,6 @@
 [package]
 name = "v2actl"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "Fast CLI client and daemon controller for v2rayA"
 license = "GPL-3.0"

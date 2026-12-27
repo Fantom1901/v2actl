@@ -1,6 +1,6 @@
 # v2actl
 
-[![GitHub Release](https://img.shields.io/badge/release-v0.1.1-brightgreen)](https://github.com/Fantom1901/v2actl/releases)
+[![GitHub Release](https://img.shields.io/badge/release-v0.1.2-brightgreen)](https://github.com/Fantom1901/v2actl/releases)
 [![CI](https://github.com/Fantom1901/v2actl/actions/workflows/ci.yml/badge.svg)](https://github.com/Fantom1901/v2actl/actions/workflows/ci.yml)
 [![Release](https://github.com/Fantom1901/v2actl/actions/workflows/release.yml/badge.svg)](https://github.com/Fantom1901/v2actl/actions/workflows/release.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](https://github.com/Fantom1901/v2actl/blob/main/LICENSE)

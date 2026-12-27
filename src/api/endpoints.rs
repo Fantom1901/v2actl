@@ -79,11 +79,11 @@ impl V2aClient {
     }
 
     /// `PUT /api/subscription` — update one subscription.
+    ///
+    /// The daemon (and the web UI) expect a *flat* body: the `Which` fields sit
+    /// at the top level, optionally alongside `bypassProxy`.
     pub fn update_subscription(&mut self, which: Which, bypass_proxy: bool) -> Result<()> {
-        let mut body = json!({ "which": which });
-        if bypass_proxy {
-            body["bypassProxy"] = json!(true);
-        }
+        let body = subscription_update_body(&which, bypass_proxy)?;
         self.request_json(Method::PUT, "/api/subscription", Vec::new(), Some(body))
             .map(|_| ())
     }
@@ -125,6 +125,19 @@ impl V2aClient {
     pub fn subscription_which(id: i64) -> Which {
         Which::new(TouchType::Subscription, id)
     }
+}
+
+/// Build the flat request body for `PUT /api/subscription`.
+///
+/// `which` is serialized directly into the root object (the daemon expects
+/// `{"_type": "subscription", "id": ...}`), with `bypassProxy` added at the
+/// same level when requested.
+fn subscription_update_body(which: &Which, bypass_proxy: bool) -> Result<Value> {
+    let mut body = serde_json::to_value(which)?;
+    if bypass_proxy {
+        body["bypassProxy"] = json!(true);
+    }
+    Ok(body)
 }
 
 /// Accept both `{"outbounds": [...]}` and a bare array.
@@ -171,5 +184,25 @@ mod tests {
         let value = serde_json::to_value(&which).unwrap();
         assert_eq!(value["_type"], "subscription");
         assert_eq!(value["id"], 5);
+    }
+
+    #[test]
+    fn subscription_update_body_is_flat() {
+        // Exact body the daemon and the web UI expect for `PUT /api/subscription`.
+        let which = V2aClient::subscription_which(3);
+
+        let body = subscription_update_body(&which, false).unwrap();
+        assert_eq!(body, json!({ "_type": "subscription", "id": 3 }));
+        assert!(
+            body.get("which").is_none(),
+            "body must not nest the node under a `which` key"
+        );
+
+        let body = subscription_update_body(&which, true).unwrap();
+        assert_eq!(
+            body,
+            json!({ "_type": "subscription", "id": 3, "bypassProxy": true })
+        );
+        assert!(body.get("which").is_none());
     }
 }
