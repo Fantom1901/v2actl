@@ -2,5 +2,26 @@
 name = "v2actl"
 version = "0.1.0"
 edition = "2024"
+description = "Fast CLI client and daemon controller for v2rayA"
+license = "GPL-3.0"
+repository = "https://github.com/Fantom1901/v2actl"
+readme = "README.md"
+keywords = ["v2raya", "cli", "proxy", "v2ray", "xray"]
+categories = ["command-line-utilities"]
 
 [dependencies]
+clap = { version = "4", features = ["derive", "env"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+dirs = "6"
+thiserror = "2"
+keyring = { version = "3", features = ["linux-native"] }
+rpassword = "7"
+libc = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
