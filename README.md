@@ -1,6 +1,6 @@
 # v2actl
 
-[![GitHub Release](https://img.shields.io/badge/release-v0.1.0-brightgreen)](https://github.com/Fantom1901/v2actl/releases)
+[![GitHub Release](https://img.shields.io/badge/release-v0.1.1-brightgreen)](https://github.com/Fantom1901/v2actl/releases)
 [![CI](https://github.com/Fantom1901/v2actl/actions/workflows/ci.yml/badge.svg)](https://github.com/Fantom1901/v2actl/actions/workflows/ci.yml)
 [![Release](https://github.com/Fantom1901/v2actl/actions/workflows/release.yml/badge.svg)](https://github.com/Fantom1901/v2actl/actions/workflows/release.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](https://github.com/Fantom1901/v2actl/blob/main/LICENSE)
@@ -86,6 +86,28 @@ integration:
 sudo apt-get install -y pkg-config libdbus-1-dev   # Debian / Ubuntu
 sudo pacman -S --needed dbus                        # Arch Linux
 ```
+
+### Uninstallation
+
+Remove the binary and stored credentials (the Secret Service entry and the
+cached token in `$XDG_RUNTIME_DIR`) in one line:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Fantom1901/v2actl/main/install.sh | bash -s -- --uninstall
+```
+
+Add `--purge` to also delete the configuration and cache
+(`~/.config/v2actl`, `~/.cache/v2actl` and `$XDG_RUNTIME_DIR/v2actl`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Fantom1901/v2actl/main/install.sh | bash -s -- --uninstall --purge
+```
+
+The uninstaller runs `v2actl logout` first, then removes the binary from
+`$V2ACTL_INSTALL_DIR`, `~/.local/bin`, `/usr/local/bin` and any location found via
+`PATH` (asking for `sudo` only when a directory is not writable). When run from
+an interactive terminal it asks for confirmation before removing anything; pass
+`--yes`/`-y` to assume "yes" and skip the prompts.
 
 ## Usage
 
