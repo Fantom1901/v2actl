@@ -1,10 +1,10 @@
 # v2actl
 
-[![GitHub Release](https://img.shields.io/github/v/release/Fantom1901/v2actl)](https://github.com/Fantom1901/v2actl/releases)
+[![GitHub Release](https://img.shields.io/github/v/tag/Fantom1901/v2actl?label=release&color=brightgreen)](https://github.com/Fantom1901/v2actl/releases)
 [![CI](https://github.com/Fantom1901/v2actl/actions/workflows/ci.yml/badge.svg)](https://github.com/Fantom1901/v2actl/actions/workflows/ci.yml)
 [![Release](https://github.com/Fantom1901/v2actl/actions/workflows/release.yml/badge.svg)](https://github.com/Fantom1901/v2actl/actions/workflows/release.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](https://github.com/Fantom1901/v2actl/blob/main/LICENSE)
-![Platform](https://img.shields.io/badge/platform-Linux%20x86__64%20%2F%20aarch64-blue)
+![Platform](https://img.shields.io/badge/platform-Linux%20x86__64%20--%20aarch64-blue)
 ![Rust](https://img.shields.io/badge/rust-edition%202024-orange?logo=rust&logoColor=white)
 
 A fast, blocking CLI client and controller for the [v2rayA](https://v2raya.org)
