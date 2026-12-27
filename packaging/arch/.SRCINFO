@@ -1,0 +1,21 @@
+pkgbase = v2actl-bin
+	pkgdesc = Fast, blocking CLI client and controller for the v2rayA daemon
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/Fantom1901/v2actl
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	depends = glibc
+	depends = libgcc
+	optdepends = dbus: Secret Service credential storage for the keyring backend
+	provides = v2actl
+	conflicts = v2actl
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/Fantom1901/v2actl/releases/download/v0.1.2/v2actl-v0.1.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 23194c4d281719a9bfad816c813d31d6d4fe24d1e948ed28733f99ce4a503653
+	source_aarch64 = https://github.com/Fantom1901/v2actl/releases/download/v0.1.2/v2actl-v0.1.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 880eb57ed5c0cfdd35c79667566a0bf717ff346b8d701199c4c0964c44eb2119
+
+pkgname = v2actl-bin

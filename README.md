@@ -59,6 +59,33 @@ V2ACTL_VERSION=v0.1.0 V2ACTL_INSTALL_DIR=~/.local/bin \
   bash -c "$(curl -fsSL https://raw.githubusercontent.com/Fantom1901/v2actl/main/install.sh)"
 ```
 
+### Arch Linux (AUR / Chaotic-AUR)
+
+A prebuilt binary package, `v2actl-bin`, is published to the
+[AUR](https://aur.archlinux.org/packages/v2actl-bin) and built by
+[Chaotic-AUR](https://aur.chaotic.cx/). On a system with the Chaotic-AUR
+repository enabled, install it directly with `pacman`:
+
+```sh
+sudo pacman -S v2actl-bin
+```
+
+An AUR helper fetches it the same way (from Chaotic-AUR, or by building the
+package from the AUR):
+
+```sh
+paru -S v2actl-bin
+yay -S v2actl-bin
+```
+
+The `PKGBUILD` ships in this repository, so you can also build and install the
+package locally:
+
+```sh
+cd packaging/arch
+makepkg -si
+```
+
 ### Build from source
 
 ```sh
