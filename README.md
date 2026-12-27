@@ -305,6 +305,11 @@ fallback file until the token expires.
 | `1` | API, network, configuration or secret-storage error |
 | `2` | Invalid command line arguments |
 
+## Documentation
+
+- [docs/API.md](docs/API.md) — reference for the v2rayA internal REST API used by
+  v2actl (authentication, endpoints and domain types).
+
 ## License
 
 Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
